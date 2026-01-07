@@ -2,3 +2,7 @@
 - anderes gui
 - fixen, dass manche pokemon das programm breaken (zb. deoxys, nidoran m/w)
 - "trainer will als nächstes $Pokemon einwechseln"-Anzeige auslesen
+- englisch hinzufügen
+- ordnerstruktur schöner machen
+- kleines tutorial video?
+- doppelkämpfe

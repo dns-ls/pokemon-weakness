@@ -1,4 +1,5 @@
 import pandas as pd
+import CONFIG
 
 type_map = {
 	0: "normal", 1: "feuer", 2: "wasser", 3: "elektro", 4: "pflanze",
@@ -7,7 +8,16 @@ type_map = {
 	15: "unlicht", 16: "stahl", 17: "fee"
 }
 
-table = pd.read_csv("type_weaknesses.csv")
+match CONFIG.GENERATION:
+	case 1:
+		table = pd.read_csv("tabellen/type_weaknesses_1.csv")
+	case _ if 2 <= CONFIG.GENERATION <= 5:
+		table = pd.read_csv("tabellen/type_weaknesses_2.csv")
+	case _ if CONFIG.GENERATION >= 6:
+		table = pd.read_csv("tabellen/type_weaknesses_6.csv")
+	case _:
+		print("No/Unknown Generation. Using Gen 6.")
+		table = pd.read_csv("tabellen/type_weaknesses_6.csv")
 
 def get_type_dict(type1: str, type2: str = "None"):
 	if type2 == "None":

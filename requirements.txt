@@ -1,3 +1,5 @@
 pytesseract
 PyAutoGUI
 pillow
+pandas
+nicegui
