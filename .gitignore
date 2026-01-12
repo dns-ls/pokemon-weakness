@@ -4,3 +4,4 @@ pokeapi/
 *.png
 test.py
 CONFIG.py
+.vscode/
