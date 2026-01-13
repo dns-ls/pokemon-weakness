@@ -65,6 +65,8 @@ def get_types(pokemon_en: str):
 	Gibt die Typen des Pokemons mit dem englischen Namen aus `p_types.csv` zurück.
 	'''
 	row = pokemon_types[pokemon_types['name'] == pokemon_en]
+	if row.empty:
+		
 	types = [row.type1, row.type2]
 	types = [t.values[0] for t in types if pd.notna(t.values[0])]
 	return types
